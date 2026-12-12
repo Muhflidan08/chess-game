@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chess Game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<section id="menu" class="screen active">
+  <div class="menu-card">
+    <div class="logo">♞︎</div>
+    <h1>Chess Game</h1>
+    <p class="sub">Classic chess, quietly made. Challenge the computer or pass the board to a friend.</p>
+    <div id="menuMain" class="stack">
+      <button class="btn primary" data-act="pve">Play vs Computer</button>
+      <button class="btn" data-act="pvp">Play with Friend</button>
+      <button class="btn ghost" data-act="settings">Settings</button>
+    </div>
+    <div id="menuLevel" class="stack hidden">
+      <p class="lbl">Choose difficulty</p>
+      <button class="btn" data-level="easy">Easy<small>Random legal moves</small></button>
+      <button class="btn" data-level="medium">Medium<small>Looks 2 moves ahead</small></button>
+      <button class="btn" data-level="hard">Hard<small>Deep search, king safety</small></button>
+      <button class="btn ghost" data-act="back">Back</button>
+    </div>
+    <details class="rules"><summary>How to play</summary>
+      <ul><li>White moves first. Click a piece, then a highlighted square — or drag it.</li>
+      <li>Full rules: castling, en passant, promotion, check, checkmate, stalemate.</li>
+      <li>Draws: insufficient material, threefold repetition, fifty-move rule.</li></ul>
+    </details>
+  </div>
+</section>
+
+<section id="game" class="screen">
+  <header class="top">
+    <button class="icon" data-act="menu" aria-label="Menu">☰</button>
+    <h2>Chess Game</h2>
+    <button class="icon" data-act="settings" aria-label="Settings">⚙</button>
+  </header>
+  <main class="layout">
+    <div class="left">
+      <div class="player" id="pTop"><span class="dot"></span><b class="name"></b><span class="clock"></span></div>
+      <div id="board" aria-label="Chess board"></div>
+      <div class="player" id="pBot"><span class="dot"></span><b class="name"></b><span class="clock"></span></div>
+    </div>
+    <aside class="side">
+      <div id="status" class="status"></div>
+      <div id="moves" class="moves"></div>
+      <div class="ctrl">
+        <button class="btn sm" data-act="prev" aria-label="Previous move">◀</button>
+        <button class="btn sm" data-act="next" aria-label="Next move">▶</button>
+        <button class="btn sm" data-act="undo">Undo</button>
+        <button class="btn sm" data-act="flip">Flip</button>
+        <button class="btn sm" data-act="restart">Restart</button>
+      </div>
+    </aside>
+  </main>
+</section>
+
+<div id="mSettings" class="modal hidden"><div class="sheet">
+  <h3>Settings</h3>
+  <label class="row"><span>Sound</span><input type="checkbox" data-set="sound"></label>
+  <label class="row"><span>Animations</span><input type="checkbox" data-set="anim"></label>
+  <label class="row"><span>Theme</span><select data-set="theme"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label class="row"><span>Board orientation</span><select data-set="orient"><option value="white">White at bottom</option><option value="black">Black at bottom</option><option value="auto">Follow turn (friend mode)</option></select></label>
+  <label class="row"><span>Game time <small>(next game)</small></span><select data-set="time"><option value="0">Unlimited</option><option value="5">5 min</option><option value="10">10 min</option><option value="15">15 min</option><option value="30">30 min</option></select></label>
+  <button class="btn primary" data-act="close" data-target="mSettings">Done</button>
+</div></div>
+
+<div id="mPromo" class="modal hidden"><div class="sheet"><h3>Promote pawn to</h3><div class="opts"></div><button class="btn ghost" data-act="close" data-target="mPromo">Cancel</button></div></div>
+
+<div id="mConfirm" class="modal hidden"><div class="sheet"><h3 id="cMsg"></h3>
+  <div class="opts"><button class="btn" data-act="close" data-target="mConfirm">Keep playing</button><button class="btn primary" id="cYes">Yes</button></div></div></div>
+
+<div id="mResult" class="modal hidden sticky"><div class="sheet result">
+  <div id="rIcon" class="logo"></div><h3 id="rTitle"></h3><p id="rSub" class="sub"></p>
+  <div class="opts"><button class="btn primary" data-act="again">Play Again</button><button class="btn" data-act="home">Back to Menu</button></div>
+</div></div>
+
+<script src="js/settings.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/board.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
